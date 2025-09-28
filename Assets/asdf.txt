@@ -1,0 +1,50 @@
+        RaycastHit2D hitInfoDown;
+        RaycastHit2D hitInfoRight;
+        RaycastHit2D hitInfoLeft;
+        // Draw ground ray for debugging
+        Debug.DrawRay(transform.position, Vector2.down * groundRayLength, Color.green);
+
+        // Adjust the origin of the ground ray with an offset
+        Vector3 groundRayOrigin = transform.position + new Vector3(0, groundRayOffset, 0);
+        Debug.DrawRay(groundRayOrigin, Vector2.down * groundRayLength, Color.green);
+
+        RaycastHit2D groundRay = Physics2D.Raycast(groundRayOrigin, Vector2.down, groundRayLength);
+        if (groundRay.collider != null)
+        {
+            isGrounded = true;
+        }
+        else
+        {
+            isGrounded = false;
+        }
+        Debug.Log("ray hit: " + groundRay.collider);
+
+        // Draw wall ray for debugging
+        Debug.DrawRay(transform.position, Vector2.right * wallRayLength, Color.red);
+
+        // Adjust the origin of the wall rays with an offset
+        Vector3 wallRayRightOrigin = transform.position + new Vector3(wallRayOffset, 0, 0);
+        Debug.DrawRay(wallRayRightOrigin, Vector2.right * wallRayLength, Color.red);
+
+        RaycastHit2D wallRayRight = Physics2D.Raycast(wallRayRightOrigin, Vector2.right, wallRayLength);
+        if (wallRayRight.collider != null)
+        {
+            isTouchingWall = true;
+        }
+        else
+        {
+            isTouchingWall = false;
+        }
+
+        Vector3 wallRayLeftOrigin = transform.position - new Vector3(wallRayOffset, 0, 0);
+        Debug.DrawRay(wallRayLeftOrigin, Vector2.left * wallRayLength, Color.red);
+
+        RaycastHit2D wallRayLeft = Physics2D.Raycast(wallRayLeftOrigin, Vector2.left, wallRayLength);
+        if (wallRayLeft.collider != null)
+        {
+            isTouchingWall = true;
+        }
+        else
+        {
+            isTouchingWall = false;
+        }
